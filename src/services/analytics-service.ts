@@ -266,7 +266,6 @@ export class AnalyticsService {
      const boqs = boqsSnap.docs.map(d => d.data());
      const totalBudget = boqs.reduce((acc, b) => acc + (b.totalAmount || 0), 0);
      
-     // إصلاح: حساب المصروفات الحقيقية من قيود اليومية بدلاً من نسبة 45% الوهمية
      const journalLines = journalSnap.docs.flatMap(d => (d.data() as JournalEntry).lines || []);
      const totalSpent = journalLines
         .filter(l => (l.debit || 0) > 0)

@@ -164,7 +164,6 @@ export default function ChartOfAccountsPage() {
               )} 
               style={{ paddingInlineStart: `${level * 24 + 12}px` }} 
               onClick={() => {
-                // الشجرة ذكية: أي حساب لديه أبناء أو معرف كمجموعة يمكن توسعته
                 if (hasChildren || account.isGroup) {
                   setExpanded(prev => ({...prev, [account.id]: !prev[account.id]}));
                 } else {
@@ -364,7 +363,7 @@ export default function ChartOfAccountsPage() {
                  disabled={seeding}
                  className="flex-[2] h-14 rounded-2xl font-black bg-emerald-600 text-white shadow-xl shadow-emerald-100"
                >
-                  {seeding ? <Loader2 className="animate-spin h-5 w-5" /> : <CheckCircle2 className="h-5 w-5 me-2" />} {isRtl ? 'تنشيط الآن' : 'Activate Now'}
+                  {seeding ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />} {isRtl ? 'تنشيط الآن' : 'Activate Now'}
                </AlertDialogAction>
             </AlertDialogFooter>
          </AlertDialogContent>

@@ -27,7 +27,7 @@ import { cn } from '@/lib/utils';
 import { Transaction } from '@/types/transaction';
 import { Contract } from '@/types/documents';
 import { useRouter } from 'next/navigation';
-import { Textarea } from '@/components/ui/textarea';
+import { Textarea } from '@/components/textarea';
 import { SearchableDropdown } from '@/components/ui/searchable-dropdown';
 
 export default function ReceiptVouchersPage() {
