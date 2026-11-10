@@ -32,7 +32,7 @@ export class SeedService {
   }
 
   /**
-   * تطهير دليل الحسابات ومراكز التكلفة والربحية (Nuclear Reset)
+   * تطهير دليل الحسابات ومراكز التكلفة والربحية
    */
   async purgeCOA() {
     if (!this.db || !this.companyId) return;

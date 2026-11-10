@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { 
   Printer, FileText, 
   ShieldCheck, 
@@ -232,7 +233,7 @@ export default function QuotationViewPage() {
     : (quote.totalAmount || 0);
 
   return (
-    <div className="space-y-6 pb-20 animate-in fade-in duration-700 bg-white" dir={dir}>
+    <div className="space-y-6 pb-20 animate-in fade-in duration-500 bg-white" dir={dir}>
       <div className="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4 print:hidden px-8 pt-6 text-start">
         <div className="flex items-center gap-4 text-start">
            <Button 
@@ -338,7 +339,7 @@ export default function QuotationViewPage() {
                              <th className="p-6 w-12 text-start">#</th>
                              <th className="p-6 text-start">{tSafe('inline.item.label', 'مسمى البند / الدفعة', 'Description')}</th>
                              {editData.pricingMode === 'percentage' && <th className="p-6 text-center w-24">%</th>}
-                             {isEditing && <th className="p-6 text-center w-32">{tSafe('inline.timing', 'التوقيت', 'Timing')}</th>}
+                             <th className="p-6 text-center w-32">{tSafe('inline.timing', 'التوقيت', 'Timing')}</th>
                              <th className="p-6 text-start w-48">{tSafe('inline.technical.link', 'الارتباط الفني', 'Technical Link')}</th>
                              <th className="p-6 text-end pe-12 w-48">{tSafe('inline.amount', 'القيمة', 'Amount')}</th>
                              {isEditing && <th className="p-6 w-14"></th>}
@@ -371,7 +372,8 @@ export default function QuotationViewPage() {
                                      <td className="p-4 text-center">
                                         {isEditing ? (
                                            <div className="relative w-20 mx-auto">
-                                              <Input type="number" value={item.percentage === 0 ? "" : (item.percentage || "")} onChange={e => updateItem(originalIdx, 'percentage', e.target.value)} className="h-10 rounded-xl border-2 font-black text-center text-sm" />
+                                              <Input type="number" value={item.percentage === 0 ? "" : (item.percentage || "")} onChange={e => updateItem(originalIdx, 'percentage', e.target.value)} className="h-10 rounded-xl border-2 font-black text-center pe-6 text-sm" />
+                                              <Percent className="absolute right-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-300" />
                                            </div>
                                         ) : <Badge className="bg-slate-900 text-white font-black text-sm px-4 py-1 rounded-xl shadow-sm">{item.percentage}%</Badge>}
                                      </td>
@@ -393,12 +395,12 @@ export default function QuotationViewPage() {
                                      {isEditing ? (
                                         <Select value={item.technicalStageId || 'SIGNING'} onValueChange={v => updateItem(originalIdx, 'technicalStageId', v)}>
                                            <SelectTrigger className={cn(
-                                             "h-8 rounded-xl border-2 font-black text-xs",
-                                             item.technicalStageId ? "bg-primary/5 text-primary border-primary/20" : "bg-white"
+                                             "h-10 rounded-xl border-2 font-black text-xs",
+                                             m.technicalStageId ? "bg-primary/5 text-primary border-primary/20" : "bg-white"
                                            )}>
                                              <SelectValue placeholder="..." />
                                            </SelectTrigger>
-                                           <SelectContent className="max-h-[300px] overflow-y-auto rounded-xl border-2 shadow-2xl z-[160]">
+                                           <SelectContent className="rounded-xl border-2 shadow-2xl z-[160]">
                                               <SelectItem value="SIGNING" className="font-black text-[10px] py-3 border-b border-slate-50">
                                                  <span className="flex items-center gap-2"><ShieldCheck className="h-3.5 w-3.5 text-emerald-500" /> {t('contractSigning')}</span>
                                               </SelectItem>
@@ -419,18 +421,29 @@ export default function QuotationViewPage() {
                                      )}
                                   </td>
                                   <td className="p-4 text-end pe-12 w-48">
-                                     {isEditing && editData.pricingMode !== 'percentage' ? (
-                                        <div className="flex items-center gap-2 justify-end">
-                                           <Input type="number" step="1" value={item.quantity === 0 ? "" : (item.quantity || "")} onChange={e => updateItem(originalIdx, 'quantity', Number(e.target.value)} className="h-8 w-14 text-center font-black border-2 rounded-xl" />
-                                           <Input type="number" step="0.001" value={item.unitPrice === 0 ? "" : (item.unitPrice || "")} onChange={e => {
-                                              updateItem(originalIdx, 'unitPrice', e.target.value);
-                                              const q = Number(item.quantity) || 0;
-                                              updateItem(originalIdx, 'amount', q * (Number(e.target.value) || 0));
-                                           }} className="h-8 w-24 text-end font-black text-emerald-600 text-sm bg-slate-50 border-2 rounded-xl" />
-                                        </div>
-                                     ) : (
-                                        <p className="font-mono font-black text-emerald-600 text-2xl">{(lineAmount || 0).toLocaleString()} <span className="text-xs opacity-40">KWD</span></p>
-                                     )}
+                                     <div className="flex items-center gap-2 justify-end">
+                                        {formData.pricingMode === 'itemized' ? (
+                                           <div className="flex items-center gap-1">
+                                              <Input type="number" value={m.quantity === 0 ? "" : (m.quantity || "")} onChange={e => updateItem(idx, 'quantity', e.target.value)} className="h-10 w-14 text-center font-bold border-2 rounded-xl" placeholder="Qty" />
+                                              <X className="h-3 w-3 opacity-20" />
+                                              <Input type="number" step="0.001" value={m.unitPrice === 0 ? "" : (m.unitPrice || "")} onChange={e => {
+                                                 updateItem(idx, 'unitPrice', e.target.value);
+                                                 const q = Number(m.quantity) || 0;
+                                                 updateItem(idx, 'amount', q * (Number(e.target.value) || 0));
+                                              }} className="h-10 w-24 text-end font-bold border-2 rounded-xl" placeholder="Rate" />
+                                           </div>
+                                        ) : (
+                                           <Input 
+                                             type="number" 
+                                             step="0.001" 
+                                             readOnly={formData.pricingMode === 'percentage'}
+                                             value={m.amount === 0 ? "" : (m.amount || "")} 
+                                             onChange={e => updateItem(idx, 'amount', e.target.value)} 
+                                             className="h-10 w-32 text-end font-black text-emerald-600 text-sm bg-slate-50 border-2 rounded-xl" 
+                                           />
+                                        )}
+                                        <span className="text-[10px] font-bold text-slate-300">KWD</span>
+                                     </div>
                                   </td>
                                   {isEditing && <td className="p-4 text-center"><Trash2 className="h-6 w-6 text-rose-300 cursor-pointer hover:text-rose-600 transition-colors" onClick={() => updateItem(originalIdx, 'deleted', true)} /></td>}
                                </tr>
@@ -440,27 +453,29 @@ export default function QuotationViewPage() {
                        <tfoot className="bg-slate-50 border-t-8 border-primary">
                           <tr>
                              <td colSpan={editData.pricingMode === 'percentage' ? 5 : 4} className="p-10 text-start">
-                                <h3 className="text-2xl font-black font-headline uppercase tracking-tighter text-slate-800">{tSafe('inline.total.amount', 'إجمالي قيمة عرض السعر المقترح', 'Total Quotation Proposed Value')}</h3>
+                                <h3 className="text-xl font-black font-headline uppercase tracking-tighter text-slate-800">{isRtl ? 'إجمالي قيمة عرض السعر' : 'Total Quotation Value'}</h3>
+                                <Badge className={cn("mt-3 border-0 text-[10px] font-black h-7 px-5 shadow-lg", stats.isValid ? "bg-emerald-600 text-white" : "bg-rose-600 text-white")}>
+                                   {stats.isValid ? `BALANCED` : `MISMATCH`}
+                                </Badge>
                              </td>
                              <td colSpan={2} className="p-10 text-end pe-12">
                                 <div className="space-y-1">
                                    <h2 className="text-5xl font-black font-headline text-primary">{(currentDisplayAmount || 0).toLocaleString()}</h2>
-                                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.5em]">{tSafe('inline.kuwaiti.dinars', 'دينار كويتي لا غير', 'KUWAITI DINARS ONLY')}</p>
+                                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.5em]">{isRtl ? 'دينار كويتي لا غير' : 'KUWAITI DINARS ONLY'}</p>
                                 </div>
                              </td>
-                             {isEditing && <td></td>}
                           </tr>
                        </tfoot>
                     </table>
                  </div>
               </div>
 
-              <div className="space-y-6 text-start pt-10">
-                 <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-3 border-b-4 border-primary/20 pb-4">
+              <div className="space-y-4 pt-10 text-start">
+                 <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 border-b-4 border-primary/20 pb-3">
                     <ShieldCheck className="h-6 w-6 text-primary" /> {t('defaultTerms')}
                  </h4>
                  {isEditing ? (
-                    <Textarea value={editData.defaultTerms || ''} onChange={e => setEditForm({...editData, defaultTerms: e.target.value})} className="min-h-[250px] rounded-[3rem] border-2 p-10 text-lg font-bold leading-relaxed bg-slate-50 focus:bg-white transition-all shadow-inner" />
+                    <Textarea value={editData.defaultTerms || ''} onChange={e => setEditForm({...editData, defaultTerms: e.target.value})} className="min-h-[400px] rounded-[3rem] border-2 p-10 text-base font-bold leading-relaxed bg-slate-50 focus:bg-white transition-all shadow-inner" placeholder="..." />
                  ) : (
                     <p className="p-12 bg-slate-50/50 rounded-[4rem] border-2 border-white shadow-inner text-sm font-bold text-slate-700 leading-relaxed whitespace-pre-wrap italic text-start">
                        {quote.defaultTerms}
