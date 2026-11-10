@@ -25,6 +25,7 @@ export class SeedService {
    * التحقق مما إذا كان النظام قد تمت تهيئته مسبقاً
    */
   async isSystemSeeded(): Promise<boolean> {
+    if (!this.db || !this.companyId) return false;
     const q = query(collection(this.db, paths.accounts(this.companyId)), limit(1));
     const snap = await getDocs(q);
     return !snap.empty;
@@ -34,6 +35,7 @@ export class SeedService {
    * تطهير دليل الحسابات ومراكز التكلفة والربحية (Nuclear Reset)
    */
   async purgeCOA() {
+    if (!this.db || !this.companyId) return;
     const q = query(collection(this.db, paths.accounts(this.companyId)), limit(500));
     const snap = await getDocs(q);
     const batch = writeBatch(this.db);
@@ -53,6 +55,7 @@ export class SeedService {
    * تطهير شامل للبيانات التشغيلية
    */
   async purgeSystemData() {
+    if (!this.db || !this.companyId) return;
     const batch = writeBatch(this.db);
     
     const transSnap = await getDocs(collection(this.db, paths.transactions(this.companyId)));
@@ -71,6 +74,7 @@ export class SeedService {
    * حذف كافة المواعيد المجدولة
    */
   async purgeAllAppointments() {
+    if (!this.db || !this.companyId) return;
     const q = query(collection(this.db, paths.appointments(this.companyId)));
     const snap = await getDocs(q);
     const batch = writeBatch(this.db);
@@ -82,6 +86,7 @@ export class SeedService {
    * تأسيس شجرة الحسابات الهرمية (True UUID Linking)
    */
   async seedConstructionCOA(userId: string) {
+    if (!this.db || !this.companyId) return;
     const batch = writeBatch(this.db);
     const accountsRef = collection(this.db, paths.accounts(this.companyId));
     
@@ -167,6 +172,7 @@ export class SeedService {
   }
 
   async syncAllEmployeeBalances() {
+    if (!this.db || !this.companyId) return 0;
     const whService = new WorkHoursService(this.db, this.companyId);
     let settings = await whService.getSettings();
     if (!settings) settings = whService.getDefaultSettings() as any;
@@ -198,6 +204,7 @@ export class SeedService {
   }
 
   async runSeed() {
+    if (!this.db || !this.companyId) return;
     const batch = writeBatch(this.db);
     for (const dept of SEED_DATA.departments) {
       const deptRef = doc(collection(this.db, paths.departments(this.companyId)));
@@ -211,6 +218,7 @@ export class SeedService {
   }
 
   async runIdentityMigration() {
+    if (!this.db) return 0;
     const usersSnap = await getDocs(collection(this.db, 'global_users'));
     const batch = writeBatch(this.db);
     let count = 0;

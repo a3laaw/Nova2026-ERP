@@ -421,7 +421,7 @@ export default function QuotationViewPage() {
                                   <td className="p-4 text-end pe-12 w-48">
                                      {isEditing && editData.pricingMode !== 'percentage' ? (
                                         <div className="flex items-center gap-2 justify-end">
-                                           <Input type="number" step="1" value={item.quantity === 0 ? "" : (item.quantity || "")} onChange={e => updateItem(originalIdx, 'quantity', Number(e.target.value))} className="h-8 w-14 text-center font-black border-2 rounded-xl" />
+                                           <Input type="number" step="1" value={item.quantity === 0 ? "" : (item.quantity || "")} onChange={e => updateItem(originalIdx, 'quantity', Number(e.target.value)} className="h-8 w-14 text-center font-black border-2 rounded-xl" />
                                            <Input type="number" step="0.001" value={item.unitPrice === 0 ? "" : (item.unitPrice || "")} onChange={e => {
                                               updateItem(originalIdx, 'unitPrice', e.target.value);
                                               const q = Number(item.quantity) || 0;

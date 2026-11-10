@@ -6,7 +6,17 @@
 import { BaseReference } from './reference';
 import { PricingMode, MeasurementMode, QuotationItem, ContractMilestone } from './templates';
 
-export type DocumentStatus = 'cancelled' | 'draft' | 'sent' | 'rejected' | 'active' | 'completed' | 'paid' | 'clientCertified' | 'signed' | 'approved';
+export type DocumentStatus = 
+  | 'cancelled' 
+  | 'draft' 
+  | 'sent' 
+  | 'rejected' 
+  | 'active' 
+  | 'completed' 
+  | 'paid' 
+  | 'clientCertified' 
+  | 'signed' 
+  | 'approved';
 
 export interface BaseDocument extends BaseReference {
   id: string;
