@@ -439,7 +439,7 @@ export default function QuotationViewPage() {
                        </tbody>
                        <tfoot className="bg-slate-50 border-t-8 border-primary">
                           <tr>
-                             <td colSpan={editData.pricingMode === 'percentage' ? (isEditing ? 5 : 4) : (isEditing ? 4 : 3)} className="p-10 text-start">
+                             <td colSpan={formData.pricingMode === 'percentage' ? (isEditing ? 5 : 4) : (isEditing ? 4 : 3)} className="p-10 text-start">
                                 <h3 className="text-2xl font-black font-headline uppercase tracking-tighter text-slate-800">{tSafe('inline.total.amount', 'إجمالي قيمة عرض السعر المقترح', 'Total Quotation Proposed Value')}</h3>
                              </td>
                              <td colSpan={2} className="p-10 text-end pe-12">
