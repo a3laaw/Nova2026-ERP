@@ -6,7 +6,9 @@ import {
   getDocs, 
   query, 
   where,
-  limit
+  limit,
+  doc,
+  getDoc
 } from 'firebase/firestore';
 import { paths } from '@/firebase/multi-tenant';
 import { Transaction } from '@/types/transaction';

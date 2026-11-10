@@ -27,7 +27,7 @@ import { cn } from '@/lib/utils';
 import { Transaction } from '@/types/transaction';
 import { Contract } from '@/types/documents';
 import { useRouter } from 'next/navigation';
-import { Textarea } from '@/components/textarea';
+import { Textarea } from '@/components/ui/textarea';
 import { SearchableDropdown } from '@/components/ui/searchable-dropdown';
 
 export default function ReceiptVouchersPage() {
@@ -40,7 +40,6 @@ export default function ReceiptVouchersPage() {
   const [isAdding, setIsAdding] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // تحديث حالة النموذج لتشمل الحقول المفقودة لمنع أخطاء النوع والـ Build
   const [form, setForm] = useState({
     date: new Date().toISOString().split('T')[0],
     amount: 0,

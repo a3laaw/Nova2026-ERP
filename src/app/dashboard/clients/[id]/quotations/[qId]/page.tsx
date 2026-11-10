@@ -359,7 +359,7 @@ export default function QuotationViewPage() {
                                   <td className="p-4 text-start">
                                      {isEditing ? (
                                         <div className="space-y-2">
-                                           <Input value={item.label || ''} onChange={e => updateItem(originalIdx, 'label', e.target.value)} className="h-8 rounded-xl font-black text-sm bg-white border-2" />
+                                           <Input value={item.label || ''} onChange={e => updateItem(originalIdx, 'label', e.target.value)} className="h-10 rounded-xl font-black text-sm bg-white border-2" />
                                         </div>
                                      ) : (
                                         <div className="space-y-1">
@@ -371,7 +371,7 @@ export default function QuotationViewPage() {
                                      <td className="p-4 text-center">
                                         {isEditing ? (
                                            <div className="relative w-20 mx-auto">
-                                              <Input type="number" value={item.percentage || 0} onChange={e => updateItem(originalIdx, 'percentage', Number(e.target.value))} className="h-8 rounded-xl border-2 font-black text-center text-sm" />
+                                              <Input type="number" value={item.percentage === 0 ? "" : (item.percentage || "")} onChange={e => updateItem(originalIdx, 'percentage', e.target.value)} className="h-10 rounded-xl border-2 font-black text-center text-sm" />
                                            </div>
                                         ) : <Badge className="bg-slate-900 text-white font-black text-sm px-4 py-1 rounded-xl shadow-sm">{item.percentage}%</Badge>}
                                      </td>
@@ -421,8 +421,8 @@ export default function QuotationViewPage() {
                                   <td className="p-4 text-end pe-12 w-48">
                                      {isEditing && editData.pricingMode !== 'percentage' ? (
                                         <div className="flex items-center gap-2 justify-end">
-                                           <Input type="number" step="1" value={item.quantity || 0} onChange={e => updateItem(originalIdx, 'quantity', Number(e.target.value))} className="h-8 w-14 text-center font-black border-2 rounded-xl" />
-                                           <Input type="number" step="0.001" value={item.unitPrice || 0} onChange={e => {
+                                           <Input type="number" step="1" value={item.quantity === 0 ? "" : (item.quantity || "")} onChange={e => updateItem(originalIdx, 'quantity', Number(e.target.value))} className="h-8 w-14 text-center font-black border-2 rounded-xl" />
+                                           <Input type="number" step="0.001" value={item.unitPrice === 0 ? "" : (item.unitPrice || "")} onChange={e => {
                                               updateItem(originalIdx, 'unitPrice', e.target.value);
                                               const q = Number(item.quantity) || 0;
                                               updateItem(originalIdx, 'amount', q * (Number(e.target.value) || 0));
@@ -439,7 +439,7 @@ export default function QuotationViewPage() {
                        </tbody>
                        <tfoot className="bg-slate-50 border-t-8 border-primary">
                           <tr>
-                             <td colSpan={formData.pricingMode === 'percentage' ? (isEditing ? 5 : 4) : (isEditing ? 4 : 3)} className="p-10 text-start">
+                             <td colSpan={editData.pricingMode === 'percentage' ? 5 : 4} className="p-10 text-start">
                                 <h3 className="text-2xl font-black font-headline uppercase tracking-tighter text-slate-800">{tSafe('inline.total.amount', 'إجمالي قيمة عرض السعر المقترح', 'Total Quotation Proposed Value')}</h3>
                              </td>
                              <td colSpan={2} className="p-10 text-end pe-12">
@@ -462,7 +462,7 @@ export default function QuotationViewPage() {
                  {isEditing ? (
                     <Textarea value={editData.defaultTerms || ''} onChange={e => setEditForm({...editData, defaultTerms: e.target.value})} className="min-h-[250px] rounded-[3rem] border-2 p-10 text-lg font-bold leading-relaxed bg-slate-50 focus:bg-white transition-all shadow-inner" />
                  ) : (
-                    <p className="p-12 bg-slate-50/50 rounded-[4rem] border-2 border-white shadow-inner text-base font-bold text-slate-700 leading-relaxed whitespace-pre-wrap italic text-start">
+                    <p className="p-12 bg-slate-50/50 rounded-[4rem] border-2 border-white shadow-inner text-sm font-bold text-slate-700 leading-relaxed whitespace-pre-wrap italic text-start">
                        {quote.defaultTerms}
                     </p>
                  )}
