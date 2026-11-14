@@ -87,24 +87,6 @@ export interface BOQItem extends BaseReference {
   subcontractorName?: string;
 }
 
-export interface LaborDetail {
-  trade: string;
-  count: number;
-  hours: number;
-  hourlyCostRef: number;    
-  totalCost: number;        
-  subcontractorId?: string;
-  subcontractorName?: string;
-}
-
-export interface EquipmentUsed {
-  equipmentId: string;
-  name: string;
-  hoursUsed: number;
-  hourlyRateRef: number;    
-  totalCost: number;        
-}
-
 export interface BOQItemExecutionEntry extends BaseReference {
   id: string;
   boqId: string;
@@ -118,36 +100,10 @@ export interface BOQItemExecutionEntry extends BaseReference {
   rejectionReason?: string;
   verifiedBy?: string;
   verifiedAt?: any;
-  laborDetails: LaborDetail[];
-  equipmentUsed: EquipmentUsed[];
   recordedBy: string;
   recordedByName: string;
   createdAt: any;
-  subcontractorId?: string;
-  subcontractorName?: string;
   isArchived?: boolean;
-}
-
-export interface InterimPaymentCertificate extends BaseDocument {
-  ipcNumber: string;
-  contractId: string;
-  status: 'draft' | 'clientCertified' | 'approved' | 'rejected';
-  lineItems: {
-    boqItemId: string;
-    description: string;
-    contractQty: number;
-    approvedVariationQty: number;
-    previousCumulativeQty: number;
-    currentQty: number;
-    unitRate: number;
-    amount: number;
-  }[];
-  grossAmount: number;
-  retentionAmount: number;
-  advanceRecovery: number;
-  netPayable: number;
-  isJournalPosted?: boolean;
-  milestonesTriggered?: string[];
 }
 
 export interface BOQ extends BaseDocument {

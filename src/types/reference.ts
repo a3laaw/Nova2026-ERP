@@ -20,8 +20,6 @@ export interface BaseReferenceList extends BaseReference {
   order: number;
   createdBy?: string;
   updatedBy?: string;
-  feePercentage?: number;
-  feeFixedAmount?: number;
 }
 
 export interface UnitType extends BaseReferenceList {

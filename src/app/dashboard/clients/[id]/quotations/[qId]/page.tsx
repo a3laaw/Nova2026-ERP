@@ -441,50 +441,49 @@ export default function QuotationViewPage() {
                                              onChange={e => updateItem(originalIdx, 'amount', e.target.value)} 
                                              className="h-10 w-32 text-end font-black text-emerald-600 text-sm bg-slate-50 border-2 rounded-xl" 
                                            />
-                                        )}
-                                        <span className="text-[10px] font-bold text-slate-300">KWD</span>
-                                     </div>
-                                  </td>
-                                  {isEditing && <td className="p-4 text-center"><Trash2 className="h-6 w-6 text-rose-300 cursor-pointer hover:text-rose-600 transition-colors" onClick={() => updateItem(originalIdx, 'deleted', true)} /></td>}
-                               </tr>
-                             );
-                          })}
-                       </tbody>
-                       <tfoot className="bg-slate-50 border-t-8 border-primary">
-                          <tr>
-                             <td colSpan={editData.pricingMode === 'percentage' ? 5 : 4} className="p-10 text-start">
-                                <h3 className="text-xl font-black font-headline uppercase tracking-tighter text-slate-800">{isRtl ? 'إجمالي قيمة عرض السعر' : 'Total Quotation Value'}</h3>
-                                <Badge className={cn("mt-3 border-0 text-[10px] font-black h-7 px-5 shadow-lg", stats.isValid ? "bg-emerald-600 text-white" : "bg-rose-600 text-white")}>
-                                   {stats.isValid ? `BALANCED` : `MISMATCH`}
-                                </Badge>
-                             </td>
-                             <td colSpan={2} className="p-10 text-end pe-12">
-                                <div className="space-y-1">
-                                   <h2 className="text-5xl font-black font-headline text-primary">{(currentDisplayAmount || 0).toLocaleString()}</h2>
-                                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.5em]">{isRtl ? 'دينار كويتي لا غير' : 'KUWAITI DINARS ONLY'}</p>
-                                </div>
-                             </td>
-                          </tr>
-                       </tfoot>
-                    </table>
-                 </div>
-              </div>
+                                         )}
+                                         <span className="text-[10px] font-bold text-slate-300">KWD</span>
+                                      </div>
+                                   </td>
+                                   <td className="p-4 text-center"><Trash2 className="h-6 w-6 text-rose-300 cursor-pointer hover:text-rose-600 transition-colors" onClick={() => updateItem(originalIdx, 'deleted', true)} /></td>
+                                </tr>
+                              ))}
+                           </tbody>
+                           <tfoot className="bg-slate-50 border-t-8 border-primary">
+                              <tr>
+                                 <td colSpan={editData.pricingMode === 'percentage' ? 5 : 4} className="p-10 text-start">
+                                    <h3 className="text-xl font-black font-headline uppercase tracking-tighter text-slate-800">{isRtl ? 'إجمالي قيمة عرض السعر' : 'Total Quotation Value'}</h3>
+                                    <Badge className={cn("mt-3 border-0 text-[10px] font-black h-7 px-5 shadow-lg", stats.isValid ? "bg-emerald-600 text-white" : "bg-rose-600 text-white")}>
+                                       {stats.isValid ? `BALANCED` : `MISMATCH`}
+                                    </Badge>
+                                 </td>
+                                 <td colSpan={2} className="p-10 text-end pe-12">
+                                    <div className="space-y-1">
+                                       <h2 className="text-5xl font-black font-headline text-primary">{(currentDisplayAmount || 0).toLocaleString()}</h2>
+                                       <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.5em]">{isRtl ? 'دينار كويتي لا غير' : 'KUWAITI DINARS ONLY'}</p>
+                                    </div>
+                                 </td>
+                              </tr>
+                           </tfoot>
+                        </table>
+                     </div>
+                  </div>
 
-              <div className="space-y-4 pt-10 text-start">
-                 <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 border-b-4 border-primary/20 pb-3">
-                    <ShieldCheck className="h-6 w-6 text-primary" /> {t('defaultTerms')}
-                 </h4>
-                 {isEditing ? (
-                    <Textarea value={editData.defaultTerms || ''} onChange={e => setEditForm({...editData, defaultTerms: e.target.value})} className="min-h-[400px] rounded-[3rem] border-2 p-10 text-base font-bold leading-relaxed bg-slate-50 focus:bg-white transition-all shadow-inner" placeholder="..." />
-                 ) : (
-                    <p className="p-12 bg-slate-50/50 rounded-[4rem] border-2 border-white shadow-inner text-sm font-bold text-slate-700 leading-relaxed whitespace-pre-wrap italic text-start">
-                       {quote.defaultTerms}
-                    </p>
-                 )}
-              </div>
-           </div>
-        </PrintWrapper>
-      </div>
-    </div>
-  );
-}
+                  <div className="space-y-4 pt-10 text-start">
+                     <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 border-b-4 border-primary/20 pb-3">
+                        <ShieldCheck className="h-6 w-6 text-primary" /> {t('defaultTerms')}
+                     </h4>
+                     {isEditing ? (
+                        <Textarea value={editData.defaultTerms || ''} onChange={e => setEditForm({...editData, defaultTerms: e.target.value})} className="min-h-[400px] rounded-[3rem] border-2 p-10 text-base font-bold leading-relaxed bg-slate-50 focus:bg-white transition-all shadow-inner" placeholder="..." />
+                     ) : (
+                        <p className="p-12 bg-slate-50/50 rounded-[4rem] border-2 border-white shadow-inner text-sm font-bold text-slate-700 leading-relaxed whitespace-pre-wrap italic text-start">
+                           {quote.defaultTerms}
+                        </p>
+                     )}
+                  </div>
+               </div>
+            </PrintWrapper>
+          </div>
+        </div>
+      );
+    }

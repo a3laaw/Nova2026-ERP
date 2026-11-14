@@ -101,7 +101,7 @@ export default function ReceiptVouchersPage() {
     return accounts.filter(a => !a.isGroup && a.allowedPaymentMethods?.includes(form.paymentMethod));
   }, [accounts, form.paymentMethod]);
   
-  const incomeAccounts = useMemo(() => accounts?.filter(a => !a.isGroup && (a.type === 'revenue' || a.type === 'liability' || a.code.startsWith('1202'))), [accounts]);
+  const incomeAccounts = useMemo(() => accounts?.filter(a => !a.isGroup && (a.type === 'revenue' || a.type === 'liability')), [accounts]);
 
   useEffect(() => {
     if (form.transactionId) {
@@ -120,7 +120,7 @@ export default function ReceiptVouchersPage() {
 
   useEffect(() => {
     if (db && companyId && form.transactionId) {
-      const q = query(collection(db, paths.contracts(companyId)), where('transactionId', '==', form.transactionId), where('status', 'in', ['approved', 'active', 'paid', 'signed', 'clientCertified']));
+      const q = query(collection(db, paths.contracts(companyId)), where('transactionId', '==', form.transactionId));
       getDocs(q).then(snap => {
         const list = snap.docs.map(d => ({ id: d.id, ...d.data() } as Contract));
         setContracts(list);
@@ -172,7 +172,7 @@ export default function ReceiptVouchersPage() {
            <CardContent className="p-10 space-y-8 text-start bg-white">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                  <div className="space-y-2 text-start"><Label className="text-[10px] font-black uppercase text-slate-400">{isRtl ? 'المقبوض من (العميل)' : 'Received From'}</Label><SearchableDropdown options={(clients || []).map(c => ({ id: c.id, name: c.nameAr, subText: c.fileNumber }))} value={form.clientId} onChange={(val) => { const c = clients?.find(x => x.id === val); setForm({ ...form, clientId: val as string, personName: c?.nameAr || '', transactionId: '', transactionName: '', transactionNumber: '', contractId: '', notes: '' }); }} placeholder={t('common.search')} /></div>
-                 <div className="space-y-2 text-start"><Label className="text-[10px] font-black uppercase text-slate-400">{isRtl ? 'المشروع المرتبط (الأتمتة)' : 'Project Link (Auto)'}</Label><SearchableDropdown disabled={!form.clientId} options={(allTransactions || []).filter(t => t.clientId === form.clientId).map(t => ({ id: t.id, name: t.subServiceName, subText: `#${t.transactionNumber}` }))} value={form.transactionId} onChange={(val) => { const t_row = allTransactions?.find(x => x.id === val); setForm({ ...form, transactionId: val as string, transactionName: t_row?.subServiceName || '', transactionNumber: t_row?.transactionNumber || '', contractId: '', notes: '' }); }} placeholder={t('common.search')} /></div>
+                 <div className="space-y-2 text-start"><Label className="text-[10px] font-black uppercase text-slate-400">{isRtl ? 'المشروع المرتبط (الأتمتة)' : 'Project Link (Auto)'}</Label><SearchableDropdown disabled={!form.clientId} options={(allTransactions || []).filter(t_row => t_row.clientId === form.clientId).map(t_row => ({ id: t_row.id, name: t_row.subServiceName, subText: `#${t_row.transactionNumber}` }))} value={form.transactionId} onChange={(val) => { const t_row = allTransactions?.find(x => x.id === val); setForm({ ...form, transactionId: val as string, transactionName: t_row?.subServiceName || '', transactionNumber: t_row?.transactionNumber || '', contractId: '', notes: '' }); }} placeholder={t('common.search')} /></div>
               </div>
 
               {form.transactionId && (

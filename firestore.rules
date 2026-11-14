@@ -60,7 +60,6 @@ service cloud.firestore {
     }
 
     // --- 4. قواعد الاستعلامات المشتركة (Collection Group Rules) ---
-    // تحصين شامل لكافة مجموعات البيانات لضمان عدم ظهور أخطاء الصلاحيات للأدمن
     
     match /{path=**}/stages/{stageId} {
       allow read: if belongsToCompany(resource.data.companyId);
@@ -74,23 +73,7 @@ service cloud.firestore {
       allow read, write: if belongsToCompany(resource.data.companyId);
     }
 
-    match /{path=**}/jobs/{jobId} {
-      allow read: if belongsToCompany(resource.data.companyId);
-    }
-
     match /{path=**}/attendance/{recordId} {
-      allow read: if belongsToCompany(resource.data.companyId);
-    }
-
-    match /{path=**}/variations/{voId} {
-      allow read: if belongsToCompany(resource.data.companyId);
-    }
-    
-    match /{path=**}/contracts/{docId} {
-      allow read: if belongsToCompany(resource.data.companyId);
-    }
-    
-    match /{path=**}/quotations/{docId} {
       allow read: if belongsToCompany(resource.data.companyId);
     }
 

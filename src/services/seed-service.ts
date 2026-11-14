@@ -82,7 +82,7 @@ export class SeedService {
   }
 
   /**
-   * تأسيس شجرة الحسابات الهرمية (True UUID Linking)
+   * تأسيس شجرة الحسابات الهرمية (UUID Linking)
    */
   async seedConstructionCOA(userId: string) {
     if (!this.db || !this.companyId) return;
@@ -144,38 +144,6 @@ export class SeedService {
     await batch.commit();
   }
 
-  async syncAllEmployeeBalances() {
-    if (!this.db || !this.companyId) return 0;
-    const whService = new WorkHoursService(this.db, this.companyId);
-    let settings = await whService.getSettings();
-    if (!settings) settings = whService.getDefaultSettings() as any;
-    const wdService = new WorkingDaysService(settings!);
-
-    const empsSnap = await getDocs(collection(this.db, paths.employees(this.companyId)));
-    const leavesSnap = await getDocs(query(
-      collection(this.db, paths.leaveRequests(this.companyId)), 
-      where('status', 'in', ['approved', 'on-leave', 'returned', 'commenced'])
-    ));
-
-    const batch = writeBatch(this.db);
-    let count = 0;
-    for (const empDoc of empsSnap.docs) {
-      const emp = empDoc.data();
-      if (!emp.hireDate) continue;
-      const totalAccrued = wdService.calculateAccruedLeave(emp.hireDate);
-      const empUsed = leavesSnap.docs
-        .filter(d => d.data().employeeId === empDoc.id && d.data().type === 'annual')
-        .reduce((sum, d) => sum + (d.data().workingDays || 0), 0);
-      const trueBalance = Math.max(0, Math.round((totalAccrued - empUsed) * 10) / 10);
-      if (emp.annualLeaveBalance !== trueBalance) {
-        batch.update(empDoc.ref, { annualLeaveBalance: trueBalance, updatedAt: serverTimestamp() });
-        count++;
-      }
-    }
-    if (count > 0) await batch.commit();
-    return count;
-  }
-
   async runSeed() {
     if (!this.db || !this.companyId) return;
     const batch = writeBatch(this.db);
@@ -188,23 +156,5 @@ export class SeedService {
       }
     }
     await batch.commit();
-  }
-
-  async runIdentityMigration() {
-    if (!this.db) return 0;
-    const usersSnap = await getDocs(collection(this.db, 'global_users'));
-    const batch = writeBatch(this.db);
-    let count = 0;
-    usersSnap.docs.forEach(d => {
-      const data = d.data();
-      const currentCode = data.roleCode || data.role || 'USER';
-      const upperCode = currentCode.toUpperCase();
-      if (currentCode !== upperCode) {
-        batch.update(d.ref, { roleCode: upperCode, role: upperCode.toLowerCase(), updatedAt: serverTimestamp() });
-        count++;
-      }
-    });
-    if (count > 0) await batch.commit();
-    return count;
   }
 }
