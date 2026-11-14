@@ -1,7 +1,4 @@
 'use client';
-/**
- * @fileOverview تعريف واجهات البيانات للمستندات الحية (Instantiated Documents).
- */
 
 import { BaseReference } from './reference';
 import { PricingMode, MeasurementMode, QuotationItem, ContractMilestone } from './templates';
@@ -34,6 +31,7 @@ export interface BaseDocument extends BaseReference {
   serviceId?: string;
   subServiceId?: string;
   isHistoryRecorded?: boolean;
+  isPaid?: boolean;
 }
 
 export interface Quotation extends BaseDocument {
@@ -59,7 +57,6 @@ export interface Contract extends BaseDocument {
     recoveredToDate: number;
   } | null;
   requiresClientCertification: boolean;
-  isPaid?: boolean; 
   pricingMode?: PricingMode;
   boqTemplateId?: string;
 }
@@ -128,6 +125,7 @@ export interface BOQItemExecutionEntry extends BaseReference {
   createdAt: any;
   subcontractorId?: string;
   subcontractorName?: string;
+  isArchived?: boolean;
 }
 
 export interface InterimPaymentCertificate extends BaseDocument {
@@ -149,6 +147,7 @@ export interface InterimPaymentCertificate extends BaseDocument {
   advanceRecovery: number;
   netPayable: number;
   isJournalPosted?: boolean;
+  milestonesTriggered?: string[];
 }
 
 export interface BOQ extends BaseDocument {

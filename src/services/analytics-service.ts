@@ -81,7 +81,6 @@ export class AnalyticsService {
 
   /**
    * تقرير ربحية البنود المجهري (Molecular Item Profitability)
-   * يربط إيرادات المستخلصات (IPCs) بتكاليف التنفيذ الميداني (Executions) لكل بند
    */
   async getProjectDetailedProfitability(projectId: string): Promise<ItemProfitability[]> {
     const boqSnap = await getDocs(query(collection(this.db, paths.boqs(this.companyId)), where('transactionId', '==', projectId), limit(1)));
@@ -164,8 +163,6 @@ export class AnalyticsService {
       const margin = projectRevenue - projectCosts;
       const marginPercent = projectRevenue > 0 ? Math.round((margin / projectRevenue) * 100) : 0;
 
-      if (filters.costCenterId !== 'all' && projectRevenue === 0 && projectCosts === 0) return null;
-
       return {
         projectId: trans.id,
         projectName: trans.subServiceName,
@@ -225,31 +222,6 @@ export class AnalyticsService {
           valueGenerated: generatedValue,
           netContribution: generatedValue - monthlyCost,
           efficiency: monthlyCost > 0 ? Math.round((generatedValue / monthlyCost) * 100) : 0
-        });
-      }
-    });
-
-    equipment.forEach(eq => {
-      const baseHourlyCost = eq.ownershipType === 'owned' ? (eq.hourlyDepreciationRate || 0) : (eq.hourlyRentalRate || 0);
-      const totalCost = baseHourlyCost * 160; 
-      let generatedValue = 0;
-
-      filteredExecs.forEach(ex => {
-        const myLogs = (ex.equipmentUsed || []).filter((e: any) => e.equipmentId === eq.id);
-        myLogs.forEach((log: any) => {
-          generatedValue += (log.hours || log.hoursUsed || 0) * (log.hourlyRateRef || 0);
-        });
-      });
-
-      if (generatedValue > 0 || totalCost > 0) {
-        resourceStats.push({
-          resourceId: eq.id!,
-          name: eq.name,
-          type: 'equipment',
-          totalCost: totalCost,
-          valueGenerated: generatedValue,
-          netContribution: generatedValue - totalCost,
-          efficiency: totalCost > 0 ? Math.round((generatedValue / totalCost) * 100) : 0
         });
       }
     });

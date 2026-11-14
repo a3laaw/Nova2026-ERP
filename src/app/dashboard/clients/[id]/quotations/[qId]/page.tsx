@@ -52,7 +52,7 @@ export default function QuotationViewPage() {
   const quotationId = params.qId as string;
   const clientId = params.id as string;
   const { globalUser, user } = useAuthContext();
-  const { lang, dir, t, tSafe } = useLanguage();
+  const { t, lang, dir, tSafe } = useLanguage();
   const { permissions, isAdmin } = usePermissions();
   const db = useFirestore();
   const router = useRouter();
@@ -360,7 +360,7 @@ export default function QuotationViewPage() {
                                   <td className="p-4 text-start">
                                      {isEditing ? (
                                         <div className="space-y-2">
-                                           <Input value={item.label || ''} onChange={e => updateItem(originalIdx, 'label', e.target.value)} className="h-10 rounded-xl font-black text-sm bg-white border-2" />
+                                           <Input value={item.label || ''} onChange={e => updateItem(originalIdx, 'label', e.target.value)} className="h-10 rounded-xl border-2 font-black text-sm bg-white border-2" />
                                         </div>
                                      ) : (
                                         <div className="space-y-1">
@@ -396,7 +396,7 @@ export default function QuotationViewPage() {
                                         <Select value={item.technicalStageId || 'SIGNING'} onValueChange={v => updateItem(originalIdx, 'technicalStageId', v)}>
                                            <SelectTrigger className={cn(
                                              "h-10 rounded-xl border-2 font-black text-xs",
-                                             m.technicalStageId ? "bg-primary/5 text-primary border-primary/20" : "bg-white"
+                                             item.technicalStageId ? "bg-primary/5 text-primary border-primary/20" : "bg-white"
                                            )}>
                                              <SelectValue placeholder="..." />
                                            </SelectTrigger>
@@ -422,23 +422,23 @@ export default function QuotationViewPage() {
                                   </td>
                                   <td className="p-4 text-end pe-12 w-48">
                                      <div className="flex items-center gap-2 justify-end">
-                                        {formData.pricingMode === 'itemized' ? (
+                                        {editData.pricingMode === 'itemized' ? (
                                            <div className="flex items-center gap-1">
-                                              <Input type="number" value={m.quantity === 0 ? "" : (m.quantity || "")} onChange={e => updateItem(idx, 'quantity', e.target.value)} className="h-10 w-14 text-center font-bold border-2 rounded-xl" placeholder="Qty" />
+                                              <Input type="number" value={item.quantity === 0 ? "" : (item.quantity || "")} onChange={e => updateItem(originalIdx, 'quantity', e.target.value)} className="h-10 w-14 text-center font-bold border-2 rounded-xl" placeholder="Qty" />
                                               <X className="h-3 w-3 opacity-20" />
-                                              <Input type="number" step="0.001" value={m.unitPrice === 0 ? "" : (m.unitPrice || "")} onChange={e => {
-                                                 updateItem(idx, 'unitPrice', e.target.value);
-                                                 const q = Number(m.quantity) || 0;
-                                                 updateItem(idx, 'amount', q * (Number(e.target.value) || 0));
+                                              <Input type="number" step="0.001" value={item.unitPrice === 0 ? "" : (item.unitPrice || "")} onChange={e => {
+                                                  updateItem(originalIdx, 'unitPrice', e.target.value);
+                                                  const q = Number(item.quantity) || 0;
+                                                  updateItem(originalIdx, 'amount', q * (Number(e.target.value) || 0));
                                               }} className="h-10 w-24 text-end font-bold border-2 rounded-xl" placeholder="Rate" />
                                            </div>
                                         ) : (
                                            <Input 
                                              type="number" 
                                              step="0.001" 
-                                             readOnly={formData.pricingMode === 'percentage'}
-                                             value={m.amount === 0 ? "" : (m.amount || "")} 
-                                             onChange={e => updateItem(idx, 'amount', e.target.value)} 
+                                             readOnly={editData.pricingMode === 'percentage'}
+                                             value={item.amount === 0 ? "" : (item.amount || "")} 
+                                             onChange={e => updateItem(originalIdx, 'amount', e.target.value)} 
                                              className="h-10 w-32 text-end font-black text-emerald-600 text-sm bg-slate-50 border-2 rounded-xl" 
                                            />
                                         )}

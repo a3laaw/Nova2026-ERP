@@ -35,7 +35,6 @@ export class SeedService {
    * تطهير دليل الحسابات ومراكز التكلفة والربحية
    */
   async purgeCOA() {
-    if (!this.db || !this.companyId) return;
     const q = query(collection(this.db, paths.accounts(this.companyId)), limit(500));
     const snap = await getDocs(q);
     const batch = writeBatch(this.db);
@@ -140,32 +139,6 @@ export class SeedService {
         updatedAt: serverTimestamp(),
         createdBy: userId
       });
-    });
-
-    // تأسيس المراكز الإدارية الافتراضية
-    const ccRef = doc(this.db, paths.costCenters(this.companyId), 'cc_admin_general');
-    batch.set(ccRef, { 
-      id: 'cc_admin_general', 
-      code: 'CC-100', 
-      name: 'الإدارة العامة',
-      nameAr: 'الإدارة العامة والمصاريف المشتركة', 
-      nameEn: 'General & Admin Shared Costs',
-      isAdministrative: true, 
-      isActive: true, 
-      companyId: this.companyId, 
-      createdAt: serverTimestamp() 
-    });
-
-    const pcRef = doc(this.db, paths.profitCenters(this.companyId), 'pc_corp_general');
-    batch.set(pcRef, { 
-      id: 'pc_corp_general', 
-      code: 'PC-100', 
-      name: 'العمليات المؤسسية',
-      nameAr: 'مركز أرباح العمليات المؤسسية', 
-      nameEn: 'Corporate Operations Profit Center',
-      isActive: true, 
-      companyId: this.companyId, 
-      createdAt: serverTimestamp() 
     });
 
     await batch.commit();
